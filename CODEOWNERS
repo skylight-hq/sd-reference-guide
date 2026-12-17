@@ -1,0 +1,25 @@
+# .github/CODEOWNERS
+# Syntax: <pattern> <owner1> <owner2>
+# Order matters: later rules override earlier rules.
+
+# This file works in concert with the repository setting that requires PR
+# approval from code owners
+
+# 2. Protect the CODEOWNERS file itself and all GitHub configuration
+/CODEOWNERS @neilmb
+/.github/ @neilmb
+
+# 4. Protect infrastructure, deployment, and dependency manifests
+Dockerfile @neilmb
+docker-compose*.yml @neilmb
+
+# 5. Lock down package and build configurations (prevents malicious postinstall scripts)
+package.json @neilmb
+package-lock.json @neilmb
+requirements.txt @neilmb
+pyproject.toml @neilmb
+Makefile @neilmb
+
+# 6. Protect environment templates and security policies
+.env* @neilmb
+SECURITY.md @neilmb
